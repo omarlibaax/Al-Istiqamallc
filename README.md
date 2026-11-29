@@ -1,6 +1,6 @@
 # Ali-Istiqama Travel
 
-Ali-Istiqama Travel is a bilingual travel agency website for flight tickets, Hajj and Umrah, visa assistance, and cargo services. Visitors can explore destinations, prepare a trip inquiry, and send it to the Mogadishu travel team through WhatsApp or their email app.
+Ali-Istiqama Travel is a travel agency website for flight tickets, Hajj and Umrah, visa assistance, and cargo services. Visitors can explore destinations, prepare a trip inquiry, and send it to the Mogadishu travel team through WhatsApp or their email app.
 
 ## Run the website
 
@@ -20,13 +20,17 @@ Open the local URL printed by Vite. On Windows PowerShell, use `npm.cmd` in thes
 
 | URL relative to the site root | What it opens |
 | --- | --- |
-| `/` | Homepage, with Flight Tickets selected in the hero and travel planner |
-| `/?page=destinations` | Local and international destination cards |
-| `/?page=booking` | Flight Search, opened by **Book now** |
+| `/` | Homepage, with Flight Tickets selected in the hero and travel planner, plus local and international destination cards |
+| `/about` | Agency overview |
+| `/services` | Travel services and inquiry steps |
+| `/packages` | Featured Umrah package |
+| `/contact` | Contact inquiry form |
+| `/destinations` | Local and international destination cards |
+| `/booking` | Flight Search, opened by **Book now** |
 | `/?destination=Dhusamreeb#journey` | Homepage planner with the **To** field set to Dhusamreeb |
 | `/destinations/credits.html` | Source credits for destination photography |
 
-The home sections use the anchors `#home`, `#about`, `#services`, `#packages`, and `#journey`. The shared footer uses `#contact`. The navbar uses direct links on desktop and a modal drawer on smaller screens. React Router keeps internal links in the current tab and scrolls to section anchors. WhatsApp and social links open in a new tab, and telephone and email links open their respective apps. The drawer locks page scrolling while open and closes with Escape, the close button, a backdrop click, or navigation. **Skip to content** lets keyboard users go directly to the main content. The airline partner logos are shown above the footer on all three app pages.
+Page routes use paths such as `/about`. Configure the production host to serve `index.html` for app routes so direct visits and refreshes work. The home sections use the anchors `#home`, `#about`, `#services`, `#packages`, and `#journey`. The shared footer uses `#contact`. The navbar uses direct links on desktop and a modal drawer on smaller screens. React Router keeps internal links in the current tab and scrolls to section anchors. WhatsApp and social links open in a new tab, and telephone and email links open their respective apps. The drawer locks page scrolling while open and closes with Escape, the close button, a backdrop click, or navigation. **Skip to content** lets keyboard users go directly to the main content. The airline partner logos appear above the footer on Home and About.
 
 ## Homepage and travel planner
 
@@ -61,7 +65,7 @@ The form rejects identical departure and arrival cities. **Request flight option
 
 ## Contact and inquiry delivery
 
-**Contact us** in the footer opens a form. Name, phone, service, and message are required. Traveler count and travel month are optional. The phone field accepts 7 to 15 digits with common separators and an optional leading plus sign.
+The **Contact** page contains the inquiry form. Name, service, and message are required. Email is optional.
 
 The travel planner, Flight Search, featured package, and contact form use the same inquiry dialog.
 
@@ -69,7 +73,7 @@ The travel planner, Flight Search, featured package, and contact form use the sa
 2. Choose **Copy inquiry**, **WhatsApp**, or **Email inquiry** when an email address is configured.
 3. Send the message in the selected app. The website prepares the draft. The visitor sends it.
 
-The WhatsApp number is `+252 61 0755478`. Footer WhatsApp links start with a general inquiry message. The review dialog includes the visitor's actual trip or contact details in the message. The form uses in-memory React state. The language preference is the only value this application explicitly saves to local storage.
+The WhatsApp number is `+252 61 0755478`. Footer WhatsApp links start with a general inquiry message. The review dialog includes the visitor's actual trip or contact details in the message. The form uses in-memory React state.
 
 ### Configure contact details
 
@@ -88,13 +92,11 @@ VITE_CONTACT_PHONE=+252...
 
 Restart the dev server after changing environment values and rebuild before publishing. Vite embeds `VITE_*` values in the public bundle, so use them only for public information.
 
-## Language and accessibility
-
-English is the default. Choosing **so** in the **en | so** switch translates the React interface on the homepage, Destinations, Flight Search, and footer. The app sets the document language to `en` or `so` and stores the choice under `alistiqama-language`. Add new interface phrases to [src/somali.ts](src/somali.ts). Phrases without a Somali entry fall back to English. The standalone photo credits page uses English text.
+## Accessibility
 
 The light palette is defined in [src/index.css](src/index.css). Component styles, layout breakpoints, and the frosted navigation are in [src/App.css](src/App.css).
 
-The site uses labeled fields, visible focus outlines, native dialogs, descriptive image text where needed, and reduced-motion settings. The build can be checked with a keyboard and with either language enabled.
+The site uses labeled fields, visible focus outlines, native dialogs, descriptive image text where needed, and reduced-motion settings.
 
 ## Source map and routine updates
 
@@ -102,7 +104,6 @@ The site uses labeled fields, visible focus outlines, native dialogs, descriptiv
 | --- | --- |
 | [src/main.tsx](src/main.tsx) | React entry point, React Router setup, and global CSS import |
 | [src/App.tsx](src/App.tsx) | Page selection, navigation links, service data, hero slide text, cities, partner list, contact details, and inquiry handling |
-| [src/somali.ts](src/somali.ts) | Somali translations for interface copy, labels, and destination names |
 | [src/index.css](src/index.css) | Theme colors, typeface, global focus styles, and motion preferences |
 | [src/App.css](src/App.css) | Responsive layouts and styles for page components |
 | [index.html](index.html) | HTML shell and base page metadata |
@@ -111,7 +112,7 @@ The site uses labeled fields, visible focus outlines, native dialogs, descriptiv
 | [src/assets/](src/assets/) | Agency logo and partner logos imported by React |
 | [vite.config.ts](vite.config.ts) | Vite setup with the React and Tailwind plugins |
 
-To add a destination, update `destinationGroups` and `destinationScenes` in `App.tsx`, add the image and credit, and update `somali.ts` where a translation is needed. The image filename is the lowercased city name with spaces replaced by hyphens, followed by `.jpg`. For example, `Saudi Arabia` uses `saudi-arabia.jpg`.
+To add a destination, update `destinationGroups` and `destinationScenes` in `App.tsx`, and add the image and credit. The image filename is the lowercased city name with spaces replaced by hyphens, followed by `.jpg`. For example, `Saudi Arabia` uses `saudi-arabia.jpg`.
 
 To replace a partner logo, update the imported image in `src/assets/partners/` and the corresponding entry in `App.tsx`. Logo images have accessible airline names. Vite processes imported logos as part of the build. Files in `public/` are copied as static assets.
 
@@ -121,8 +122,8 @@ The site is a static React and TypeScript app. Vite builds it, Framer Motion han
 
 1. Run lint and build, then use the preview command to inspect the production output.
 2. Publish the contents of `dist/` to the static host. Configure Vite's base path before building if the site will live under a subdirectory.
-3. Open the deployed homepage, Destinations, and Flight Search directly. Try a destination link, both trip types, an invalid phone number, and the inquiry preview.
-4. Check the mobile drawer, keyboard focus, language persistence, and the footer and social links. Check that hero and destination photos load.
+3. Open the deployed homepage, Destinations, and Flight Search directly. Try a destination link, both trip types, a contact inquiry, and the inquiry preview.
+4. Check the mobile drawer, keyboard focus, and the footer and social links. Check that hero and destination photos load.
 5. Confirm the contact inbox, example rates, business figures, booking assurance copy, and image credits against the agency's approved information.
 
 React Router handles navigation in the browser while preserving the existing query parameters on the root document. The host needs to serve the built `index.html` for those URLs and retain their query parameters.
